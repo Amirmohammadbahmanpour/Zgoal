@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model League {
+  id       String   @id @default(cuid())
+  slug     String   @unique // "u14" | "u15" | "u21"
+  name     String
+  ageGroup String
+  season   String
+  clubs    Club[]
+  matches  Match[]
+}
+
+model Club {
+  id           String         @id @default(cuid())
+  slug         String         @unique
+  name         String
+  shortName    String
+  primaryColor String
+  leagueId     String
+  league       League         @relation(fields: [leagueId], references: [id])
+  players      Player[]
+  homeMatches  Match[]        @relation("HomeClub")
+  awayMatches  Match[]        @relation("AwayClub")
+  careers      PlayerCareer[]
+}
+
+model Player {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  fullName    String
+  number      Int
+  birthYear   Int
+  position    String
+  foot        String         // "راست" | "چپ" | "هر دو"
+  nationality String         @default("ایران")
+  clubId      String
+  club        Club           @relation(fields: [clubId], references: [id])
+  matches     Int            @default(0)
+  goals       Int            @default(0)
+  assists     Int            @default(0)
+  redCards    Int            @default(0)
+  honors      String         // JSON array of strings
+  careers     PlayerCareer[]
+  events      MatchEvent[]
+  photos      AlbumPhoto[]
+}
+
+model PlayerCareer {
+  id       String @id @default(cuid())
+  playerId String
+  player   Player @relation(fields: [playerId], references: [id])
+  clubId   String
+  club     Club   @relation(fields: [clubId], references: [id])
+  season   String
+  note     String
+}
+
+model Match {
+  id         String       @id @default(cuid())
+  slug       String       @unique
+  leagueId   String
+  league     League       @relation(fields: [leagueId], references: [id])
+  homeClubId String
+  homeClub   Club         @relation("HomeClub", fields: [homeClubId], references: [id])
+  awayClubId String
+  awayClub   Club         @relation("AwayClub", fields: [awayClubId], references: [id])
+  homeScore  Int          @default(0)
+  awayScore  Int          @default(0)
+  status     String       // "live" | "finished" | "scheduled"
+  minute     Int?
+  dateLabel  String
+  events     MatchEvent[]
+  photos     AlbumPhoto[]
+  createdAt  DateTime     @default(now())
+}
+
+model MatchEvent {
+  id         String  @id @default(cuid())
+  matchId    String
+  match      Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  playerId   String?
+  player     Player? @relation(fields: [playerId], references: [id])
+  playerName String
+  assistName String?
+  subOutName String?
+  side       String  // "home" | "away"
+  type       String  // "goal" | "red_card" | "sub" (yellow cards excluded from public UI)
+  minute     Int
+  half       Int     @default(1)
+}
+
+model AlbumPhoto {
+  id           String  @id @default(cuid())
+  code         String  @unique // e.g. ZG-401
+  matchId      String
+  match        Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  playerId     String?
+  player       Player? @relation(fields: [playerId], references: [id])
+  previewUrl   String  // Watermarked preview path
+  originalPath String  // Protected server path unlocked after payment confirmation
+  createdAt    DateTime @default(now())
+}
+
+model NewsItem {
+  id        String   @id @default(cuid())
+  title     String
+  tag       String
+  imageUrl  String
+  dateLabel String
+  createdAt DateTime @default(now())
+}
+
+model ServicePackage {
+  id          String  @id @default(cuid())
+  title       String
+  priceLabel  String
+  description String
+  isActive    Boolean @default(true)
+}

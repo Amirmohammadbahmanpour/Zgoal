@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #111315;
+  --surface: #181B1F;
+  --line: #262B31;
+  --text: #F3F5F7;
+  --muted: #9CA3AF;
+  --green: #16A34A;
+}
+
+body {
+  background-color: #07090B;
+  color: var(--text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
