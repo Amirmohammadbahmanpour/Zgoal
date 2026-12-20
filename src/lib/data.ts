@@ -110,6 +110,23 @@ export const MATCHES: MatchItem[] = [
       { id: "ph14", code: "ZG-302", previewUrl: SAMPLE_PHOTOS[2] }
     ],
     stats: { possessionHome: 50, shotsHome: 6, shotsAway: 6, cornersHome: 4, cornersAway: 4 }
+  },
+  {
+    id: "m5",
+    slug: "aria-fajr-next-u15",
+    ageGroup: "u15",
+    leagueName: "لیگ یک زیر ۱۵ سال مشهد",
+    homeTeam: "آریا مشهد",
+    awayTeam: "فجر مشهد",
+    homeScore: 0,
+    awayScore: 0,
+    status: "scheduled",
+    dateLabel: "پنجشنبه ۱۳ آذر • ۱۶:۰۰",
+    albumCountLabel: "۰",
+    coverUrl: SAMPLE_PHOTOS[1],
+    events: [],
+    photos: [],
+    stats: { possessionHome: 50, shotsHome: 0, shotsAway: 0, cornersHome: 0, cornersAway: 0 }
   }
 ];
 
