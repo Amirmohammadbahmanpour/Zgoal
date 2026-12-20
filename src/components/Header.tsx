@@ -1,22 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Menu, Search, ShoppingBag } from "lucide-react";
 import { useCart } from "./CartContext";
+import { NavDrawer } from "./NavDrawer";
 
 export function Header() {
   const { items, openCart } = useCart();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 h-[60px] border-b border-zg-line bg-[#111315]/95 backdrop-blur-md">
-      <div className="relative flex h-full items-center justify-between px-4">
-        <Link
-          href="/more"
-          aria-label="منو"
-          className="grid h-9 w-9 place-items-center rounded-md border border-transparent text-zg-text hover:border-zg-line hover:bg-zg-surface"
-        >
-          <Menu className="h-5 w-5" />
-        </Link>
+    <>
+      <header className="sticky top-0 z-30 h-[60px] border-b border-zg-line bg-[#111315]/95 backdrop-blur-md">
+        <div className="relative flex h-full items-center justify-between px-4">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="منو"
+            className="grid h-9 w-9 place-items-center rounded-md border border-transparent text-zg-text hover:border-zg-line hover:bg-zg-surface"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
 
         <Link
           href="/"
@@ -71,8 +76,10 @@ export function Header() {
               </span>
             )}
           </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <NavDrawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+    </>
   );
 }

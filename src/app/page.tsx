@@ -99,7 +99,7 @@ export default function HomePage() {
       </div>
 
       {/* Section 3: Hot News & Announcements */}
-      <div className="mb-3.5 mt-7 flex items-center justify-between">
+      <div id="news" className="mb-3.5 mt-7 flex items-center justify-between scroll-mt-20">
         <h2 className="flex items-center gap-2 text-[15px] font-extrabold">
           <Newspaper className="h-[18px] w-[18px] text-zg-green" />
           <span>اخبار و اطلاعیه‌ها</span>
