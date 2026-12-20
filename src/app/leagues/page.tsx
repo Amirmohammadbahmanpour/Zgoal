@@ -481,7 +481,7 @@ export default function LeaguesPage() {
                   </div>
                 </div>
                 <span className="text-center text-zg-muted">{toFaDigits(pl.played)}</span>
-                <strong className="text-left text-white">{pl.valueLabel}</strong>
+                <strong className="text-left text-white">{pl.valueLabel.split(" ")[0]}</strong>
               </Link>
             ))}
           </div>
