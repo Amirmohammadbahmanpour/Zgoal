@@ -21,15 +21,35 @@ export default function PlayerProfilePage({ params }: { params: Promise<{ id: st
   });
 
   const downloadPlayerPDF = () => {
+    const logoSvg = `<svg width="32" height="32" viewBox="0 0 46 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="42" height="42" x="2" y="3" rx="11" fill="#161C23" stroke="#262F3A"/><path d="M11 14H28L15 34H33" stroke="#22C55E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 14H33V34" stroke="#F3F5F7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     const html = `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>رزومه ورزشی ${player.fullName} | ZGoal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>body{font-family:Vazirmatn,Tahoma,sans-serif;padding:28px;color:#111;max-width:780px;margin:0 auto}
-    .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #16A34A;padding-bottom:12px;margin-bottom:18px}
-    h1{margin:0;font-size:20px} h2{font-size:14px;margin:18px 0 8px;color:#16A34A}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    *{box-sizing:border-box;font-family:'Vazirmatn',Vazirmatn,Tahoma,sans-serif !important}
+    body{font-family:'Vazirmatn',Vazirmatn,Tahoma,sans-serif;padding:28px;color:#111;max-width:780px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #16A34A;padding-bottom:14px;margin-bottom:18px}
+    .brand{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+    .brand-row{display:flex;align-items:center;gap:8px;direction:ltr}
+    .brand-text{font-size:20px;font-weight:900;font-style:italic;color:#111827;letter-spacing:-0.02em}
+    .brand-text span{color:#16A34A}
+    .brand-sub{font-size:10px;color:#64748b}
+    h1{margin:0;font-size:20px;font-weight:800} h2{font-size:14px;font-weight:800;margin:18px 0 8px;color:#16A34A}
     table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
     th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:right} th{background:#f1f5f9;font-weight:700}
-    @media print{button{display:none}}</style></head><body>
-    <div class="top"><div><h1>رزومه ورزشی: ${player.fullName}</h1><div style="font-size:12px;color:#475569;margin-top:4px;">باشگاه فعلی: ${player.club} • ${player.leagueName}</div></div><strong style="color:#16A34A;font-size:18px;">ZGoal | زی‌گل</strong></div>
+    @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact} button{display:none}}
+    </style></head><body>
+    <div class="top">
+      <div>
+        <h1>رزومه ورزشی: ${player.fullName}</h1>
+        <div style="font-size:12px;color:#475569;margin-top:4px;">باشگاه فعلی: ${player.club} • ${player.leagueName}</div>
+      </div>
+      <div class="brand">
+        <div class="brand-row">${logoSvg}<span class="brand-text">Z<span>Goal</span></span></div>
+        <span class="brand-sub">زی‌گل • فوتبال پایه مشهد</span>
+      </div>
+    </div>
     <h2>۱. مشخصات فردی</h2>
     <table><tr><th>پست تخصصی</th><th>سن</th><th>شماره پیراهن</th><th>رده سنی</th><th>پای تخصصی</th><th>ملیت</th></tr><tr><td>${player.position}</td><td>${player.age}</td><td>${player.number}</td><td>${player.ageGroup}</td><td>${player.foot}</td><td>${player.nationality}</td></tr></table>
     <h2>۲. آمار فصل جاری (۱۴۰۴ - ۱۴۰۵)</h2>
@@ -45,7 +65,15 @@ export default function PlayerProfilePage({ params }: { params: Promise<{ id: st
     if (w) {
       w.document.write(html);
       w.document.close();
-      setTimeout(() => w.print(), 400);
+      const triggerPrint = () => {
+        w.focus();
+        w.print();
+      };
+      if (w.document.fonts && w.document.fonts.ready) {
+        w.document.fonts.ready.then(() => setTimeout(triggerPrint, 150));
+      } else {
+        setTimeout(triggerPrint, 600);
+      }
     }
   };
 
