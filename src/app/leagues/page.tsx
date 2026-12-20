@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Crown, Share2, SlidersHorizontal, User } from "lucide-react";
-import { AGE_GROUP_LABELS, LEADERBOARDS, MATCHES, STANDINGS } from "@/lib/data";
+import {
+  ArrowRight,
+  ChevronLeft,
+  Crown,
+  Play,
+  Search,
+  Share2,
+  SlidersHorizontal,
+  User,
+  X
+} from "lucide-react";
+import { AGE_GROUP_LABELS, LEADERBOARDS, MATCHES, SAMPLE_PHOTOS, STANDINGS } from "@/lib/data";
 import { AgeGroupSlug } from "@/lib/types";
 import { ClubCrest } from "@/components/ClubCrest";
 
@@ -17,32 +27,233 @@ const STATS_COLUMN_LABELS: Record<"scorers" | "assists" | "red", string> = {
   red: "کارت"
 };
 
+const AGE_CARDS: {
+  slug: AgeGroupSlug;
+  title: string;
+  subtitle: string;
+  meta: string;
+  badge?: string;
+  image: string;
+  featured?: boolean;
+}[] = [
+  {
+    slug: "u14",
+    title: "رده زیر ۱۴ سال",
+    subtitle: "نونهالان • متولدین ۱۳۸۹ به بعد",
+    meta: "۱۲ تیم • ۱۴۴ مسابقه • آلبوم عکس اختصاصی",
+    image: SAMPLE_PHOTOS[0]
+  },
+  {
+    slug: "u15",
+    title: "رده زیر ۱۵ سال",
+    subtitle: "نوجوانان • متولدین ۱۳۸۸ به بعد",
+    meta: "۱۴ تیم • ۱۸۲ مسابقه • ۴۱۵+ آلبوم عکس",
+    badge: "محبوب‌ترین / فصل جاری",
+    image: SAMPLE_PHOTOS[1],
+    featured: true
+  },
+  {
+    slug: "u21",
+    title: "رده امید (زیر ۲۱ سال)",
+    subtitle: "جوانان و امید • متولدین ۱۳۸۳ به بعد",
+    meta: "۱۰ تیم • ۹۰ مسابقه • گالری اختصاصی",
+    image: SAMPLE_PHOTOS[2]
+  }
+];
+
 export default function LeaguesPage() {
-  const [ageGroup, setAgeGroup] = useState<AgeGroupSlug>("u15");
+  const [selectedAge, setSelectedAge] = useState<AgeGroupSlug | null>(null);
   const [mainTab, setMainTab] = useState<"standings" | "fixtures" | "stats">("standings");
   const [statsTab, setStatsTab] = useState<"scorers" | "assists" | "red">("scorers");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const rows = STANDINGS[ageGroup];
-  const lb = LEADERBOARDS[ageGroup][statsTab];
-  const ageMatches = MATCHES.filter((m) => m.ageGroup === ageGroup);
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim();
+    if (!q) return { players: [], teams: [] };
+
+    const playersMap = new Map<string, { playerId: string; name: string; club: string; age: AgeGroupSlug }>();
+    (["u14", "u15", "u21"] as AgeGroupSlug[]).forEach((ag) => {
+      LEADERBOARDS[ag].scorers.forEach((p) => {
+        if (p.name.includes(q) || p.club.includes(q)) {
+          playersMap.set(p.playerId, { playerId: p.playerId, name: p.name, club: p.club, age: ag });
+        }
+      });
+    });
+
+    const teamsList: { team: string; age: AgeGroupSlug; pts: number }[] = [];
+    (["u14", "u15", "u21"] as AgeGroupSlug[]).forEach((ag) => {
+      STANDINGS[ag].forEach((r) => {
+        if (r.team.includes(q)) {
+          teamsList.push({ team: r.team, age: ag, pts: r.pts });
+        }
+      });
+    });
+
+    return {
+      players: Array.from(playersMap.values()).slice(0, 6),
+      teams: teamsList.slice(0, 6)
+    };
+  }, [searchQuery]);
+
+  if (!selectedAge) {
+    return (
+      <div className="space-y-3.5 pb-6 pt-4">
+        <div>
+          <h1 className="text-[16px] font-extrabold text-white">انتخاب رده سنی مسابقات</h1>
+          <p className="mt-1 text-[11px] text-zg-muted">
+            رده سنی مورد نظر خود را برای مشاهده نتایج، آمار و آلبوم‌ها انتخاب کنید
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {AGE_CARDS.map((card) => (
+            <button
+              key={card.slug}
+              type="button"
+              onClick={() => {
+                setSelectedAge(card.slug);
+                setMainTab("standings");
+              }}
+              className={`group relative block w-full overflow-hidden rounded-2xl border text-right transition-all ${
+                card.featured
+                  ? "border-[#10B981]/50 shadow-lg shadow-[#10B981]/10"
+                  : "border-white/15 hover:border-[#10B981]/60"
+              }`}
+            >
+              <div className="relative h-[142px] w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090E12] via-[#090E12]/65 to-[#090E12]/20" />
+
+                {card.badge && (
+                  <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
+                    {card.badge}
+                  </span>
+                )}
+
+                <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2">
+                  <div>
+                    <h2 className="text-[16px] font-black text-white">{card.title}</h2>
+                    <span className="mt-1 inline-block rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur-sm">
+                      {card.subtitle}
+                    </span>
+                    <div className="mt-1.5 text-[10px] text-zg-muted">{card.meta}</div>
+                  </div>
+
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold text-[#10B981]">
+                    <span className="grid h-4 w-4 place-items-center rounded-full border border-[#10B981]/60">
+                      <Play className="h-2 w-2 fill-current" />
+                    </span>
+                    <span>ورود به مسابقات</span>
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Direct Team/Player Search */}
+        {!searchOpen ? (
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#10171D] py-3 text-xs font-bold text-white/90 transition-colors hover:border-[#10B981]/50"
+          >
+            <Search className="h-4 w-4 text-zg-muted" />
+            <span>جستجوی مستقیم تیم یا بازیکن</span>
+          </button>
+        ) : (
+          <div className="space-y-2 rounded-xl border border-white/10 bg-[#10171D] p-3">
+            <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#0A1015] px-2.5 py-2">
+              <Search className="h-4 w-4 text-zg-muted" />
+              <input
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="نام بازیکن یا تیم (مثلاً آریا مشهد یا امیررضا)..."
+                className="w-full bg-transparent text-xs text-white outline-none placeholder:text-zg-muted"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setSearchQuery("");
+                }}
+                className="text-zg-muted hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {searchQuery.trim() && (
+              <div className="space-y-1 text-xs">
+                {searchResults.players.map((p) => (
+                  <Link
+                    key={p.playerId}
+                    href={`/players/${p.playerId}`}
+                    className="flex items-center justify-between rounded-lg px-2.5 py-2 hover:bg-white/5"
+                  >
+                    <span className="font-bold text-white">{p.name}</span>
+                    <span className="text-[10px] text-[#10B981]">
+                      {p.club} • {AGE_GROUP_LABELS[p.age]}
+                    </span>
+                  </Link>
+                ))}
+                {searchResults.teams.map((t) => (
+                  <button
+                    key={`${t.age}-${t.team}`}
+                    type="button"
+                    onClick={() => {
+                      setSelectedAge(t.age);
+                      setMainTab("standings");
+                    }}
+                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-right hover:bg-white/5"
+                  >
+                    <span className="font-bold text-white">{t.team}</span>
+                    <span className="text-[10px] text-zg-muted">
+                      جدول {AGE_GROUP_LABELS[t.age]} • {toFaDigits(t.pts)} امتیاز
+                    </span>
+                  </button>
+                ))}
+                {searchResults.players.length === 0 && searchResults.teams.length === 0 && (
+                  <p className="py-2 text-center text-[11px] text-zg-muted">موردی یافت نشد.</p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const rows = STANDINGS[selectedAge];
+  const lb = LEADERBOARDS[selectedAge][statsTab];
+  const ageMatches = MATCHES.filter((m) => m.ageGroup === selectedAge);
 
   const headerTitle =
     mainTab === "stats"
-      ? `آمار ${statsTab === "scorers" ? "گلزنان" : statsTab === "assists" ? "پاسورها" : "کارت قرمز"} • ${AGE_GROUP_LABELS[ageGroup]}`
-      : `جدول مسابقات • ${AGE_GROUP_LABELS[ageGroup]}`;
+      ? `آمار ${statsTab === "scorers" ? "گلزنان" : statsTab === "assists" ? "پاسورها" : "کارت قرمز"} • ${AGE_GROUP_LABELS[selectedAge]}`
+      : `جدول مسابقات • ${AGE_GROUP_LABELS[selectedAge]}`;
 
   return (
     <div className="pb-5">
       {/* Top Header */}
       <div className="mb-3 mt-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Link
-            href="/"
-            aria-label="بازگشت"
+          <button
+            type="button"
+            onClick={() => setSelectedAge(null)}
+            aria-label="بازگشت به انتخاب رده سنی"
             className="grid h-8 w-8 place-items-center rounded-full text-white/90 hover:bg-white/5"
           >
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </button>
           <h1 className="text-[15px] font-extrabold text-white">{headerTitle}</h1>
         </div>
         <button
@@ -55,25 +266,7 @@ export default function LeaguesPage() {
         </button>
       </div>
 
-      {/* Age Group Filter Pills */}
-      <div className="mb-3 flex justify-center gap-2">
-        {(["u14", "u15", "u21"] as AgeGroupSlug[]).map((ag) => (
-          <button
-            key={ag}
-            type="button"
-            onClick={() => setAgeGroup(ag)}
-            className={`rounded-full border px-3.5 py-1 text-xs font-bold transition-colors ${
-              ageGroup === ag
-                ? "border-[#10B981] bg-[#10B981] text-white shadow-sm shadow-[#10B981]/30"
-                : "border-white/10 bg-[#10171D] text-zg-muted hover:text-white"
-            }`}
-          >
-            {AGE_GROUP_LABELS[ag]}
-          </button>
-        ))}
-      </div>
-
-      {/* Main Tabs */}
+      {/* Main Tabs (without age-group pill buttons) */}
       <div className="flex justify-around border-b border-white/10">
         {[
           { id: "standings", label: "جدول رده‌بندی" },
