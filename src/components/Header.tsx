@@ -24,7 +24,7 @@ export function Header() {
           className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center justify-center text-center"
         >
           <svg
-            dir="ltr"
+            style={{ direction: "ltr" }}
             width="126"
             height="32"
             viewBox="0 0 170 48"
