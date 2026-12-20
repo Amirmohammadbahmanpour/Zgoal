@@ -87,14 +87,7 @@ export default function MatchesPage() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   <ClubCrest teamName={m.homeTeam} size={28} />
-                  <div className="min-w-0">
-                    <strong className="block truncate text-[12.5px] font-extrabold text-white">
-                      {m.homeTeam}
-                    </strong>
-                    <span className="mt-1 inline-block rounded bg-white/10 px-2 py-0.5 text-[9.5px] font-semibold text-white/85">
-                      درحال برگزاری
-                    </span>
-                  </div>
+                  <strong className="truncate text-[12.5px] font-extrabold text-white">{m.homeTeam}</strong>
                 </div>
 
                 <div className="shrink-0 text-center">
@@ -134,14 +127,7 @@ export default function MatchesPage() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   <ClubCrest teamName={m.homeTeam} size={28} />
-                  <div className="min-w-0">
-                    <strong className="block truncate text-[12.5px] font-extrabold text-white">
-                      {m.homeTeam}
-                    </strong>
-                    <span className="mt-1 inline-block rounded bg-white/5 px-2 py-0.5 text-[9.5px] text-zg-muted">
-                      ساعت بازی: ۱۶:۰۰
-                    </span>
-                  </div>
+                  <strong className="truncate text-[12.5px] font-extrabold text-white">{m.homeTeam}</strong>
                 </div>
 
                 <div className="shrink-0 text-center">
