@@ -3,14 +3,14 @@
 import { use, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Award, Calendar, Camera, Check, Clock, Download, Globe, Link2, Shirt, Star, Trophy, User } from "lucide-react";
-import { PLAYERS } from "@/lib/data";
+import { getPlayerById } from "@/lib/data";
 import { ClubCrest } from "@/components/ClubCrest";
 import { useCart } from "@/components/CartContext";
 import { buildTelegramCheckoutUrl, calculateTieredPhotoPrice, formatToman } from "@/lib/pricing";
 
 export default function PlayerProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const player = PLAYERS.find((p) => p.id === id || p.slug === id) || PLAYERS[0];
+  const player = getPlayerById(id);
   const [tab, setTab] = useState<"overview" | "gallery">("overview");
   const { items, togglePhoto, hasPhoto } = useCart();
 

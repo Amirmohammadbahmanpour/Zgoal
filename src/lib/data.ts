@@ -173,61 +173,118 @@ export const LEADERBOARDS: Record<AgeGroupSlug, { scorers: LeaderboardEntry[]; a
   u15: {
     scorers: [
       { playerId: "amirreza-rezaei", name: "امیررضا رضایی", club: "آریا مشهد", played: 16, valueLabel: "۱۲ گل" },
-      { playerId: "amirreza-rezaei", name: "مهدی صادقی", club: "فجر مشهد", played: 15, valueLabel: "۹ گل" },
-      { playerId: "amirreza-rezaei", name: "سبحان حسینی", club: "آکادمی توس", played: 16, valueLabel: "۸ گل" },
-      { playerId: "amirreza-rezaei", name: "علیرضا عباسی", club: "شاهین شرق", played: 14, valueLabel: "۷ گل" },
-      { playerId: "amirreza-rezaei", name: "سینا کریمی", club: "آریا مشهد", played: 16, valueLabel: "۷ گل" },
-      { playerId: "amirreza-rezaei", name: "محمد جعفری", club: "استقلال مشهد", played: 15, valueLabel: "۶ گل" }
+      { playerId: "mahdi-sadeghi", name: "مهدی صادقی", club: "فجر مشهد", played: 15, valueLabel: "۹ گل" },
+      { playerId: "sobhan-hosseini", name: "سبحان حسینی", club: "آکادمی توس", played: 16, valueLabel: "۸ گل" },
+      { playerId: "alireza-abbasi", name: "علیرضا عباسی", club: "شاهین شرق", played: 14, valueLabel: "۷ گل" },
+      { playerId: "sina-karimi", name: "سینا کریمی", club: "آریا مشهد", played: 16, valueLabel: "۷ گل" },
+      { playerId: "mohammad-jafari", name: "محمد جعفری", club: "استقلال مشهد", played: 15, valueLabel: "۶ گل" },
+      { playerId: "reza-moradi", name: "رضا مرادی", club: "فجر مشهد", played: 16, valueLabel: "۶ گل" },
+      { playerId: "danial-hosseini", name: "دانیال حسینی", club: "استقلال مشهد", played: 13, valueLabel: "۵ گل" }
     ],
     assists: [
-      { playerId: "amirreza-rezaei", name: "عرفان محمدی", club: "آریا مشهد", played: 16, valueLabel: "۸ پاس" },
-      { playerId: "amirreza-rezaei", name: "رضا مرادی", club: "فجر مشهد", played: 16, valueLabel: "۶ پاس" },
-      { playerId: "amirreza-rezaei", name: "دانیال حسینی", club: "استقلال مشهد", played: 14, valueLabel: "۵ پاس" },
+      { playerId: "erfan-mohammadi", name: "عرفان محمدی", club: "آریا مشهد", played: 16, valueLabel: "۸ پاس" },
+      { playerId: "reza-moradi", name: "رضا مرادی", club: "فجر مشهد", played: 16, valueLabel: "۶ پاس" },
+      { playerId: "danial-hosseini", name: "دانیال حسینی", club: "استقلال مشهد", played: 14, valueLabel: "۵ پاس" },
       { playerId: "amirreza-rezaei", name: "امیررضا رضایی", club: "آریا مشهد", played: 16, valueLabel: "۵ پاس" }
     ],
     red: [
-      { playerId: "amirreza-rezaei", name: "حسین نوری", club: "فجر مشهد", played: 15, valueLabel: "۱ کارت" },
-      { playerId: "amirreza-rezaei", name: "یاسین قاسمی", club: "پاس مشهد", played: 14, valueLabel: "۱ کارت" },
-      { playerId: "amirreza-rezaei", name: "ماهان زارعی", club: "شاهین شرق", played: 13, valueLabel: "۱ کارت" }
+      { playerId: "hossein-nouri", name: "حسین نوری", club: "فجر مشهد", played: 15, valueLabel: "۱ کارت" },
+      { playerId: "yasin-ghasemi", name: "یاسین قاسمی", club: "پاس مشهد", played: 14, valueLabel: "۱ کارت" },
+      { playerId: "mahan-zarei", name: "ماهان زارعی", club: "شاهین شرق", played: 13, valueLabel: "۱ کارت" }
     ]
   },
   u14: {
     scorers: [
-      { playerId: "amirreza-rezaei", name: "طاها کاظمی", club: "آینده‌سازان", played: 14, valueLabel: "۱۱ گل" },
-      { playerId: "amirreza-rezaei", name: "کیانوش احمدی", club: "عقاب مشهد", played: 13, valueLabel: "۸ گل" },
-      { playerId: "amirreza-rezaei", name: "سروش اکبری", club: "پاس مشهد", played: 14, valueLabel: "۷ گل" },
-      { playerId: "amirreza-rezaei", name: "آرمان شریفی", club: "آینده‌سازان", played: 14, valueLabel: "۶ گل" }
+      { playerId: "taha-kazemi", name: "طاها کاظمی", club: "آینده‌سازان", played: 14, valueLabel: "۱۱ گل" },
+      { playerId: "kianoosh-ahmadi", name: "کیانوش احمدی", club: "عقاب مشهد", played: 13, valueLabel: "۸ گل" },
+      { playerId: "soroush-akbari", name: "سروش اکبری", club: "پاس مشهد", played: 14, valueLabel: "۷ گل" },
+      { playerId: "arman-sharifi", name: "آرمان شریفی", club: "آینده‌سازان", played: 14, valueLabel: "۶ گل" }
     ],
     assists: [
-      { playerId: "amirreza-rezaei", name: "پارسا حیدری", club: "آینده‌سازان", played: 14, valueLabel: "۷ پاس" },
-      { playerId: "amirreza-rezaei", name: "نیما فرهادی", club: "عقاب مشهد", played: 13, valueLabel: "۵ پاس" },
-      { playerId: "amirreza-rezaei", name: "سروش اکبری", club: "پاس مشهد", played: 14, valueLabel: "۴ پاس" }
+      { playerId: "parsa-heidari", name: "پارسا حیدری", club: "آینده‌سازان", played: 14, valueLabel: "۷ پاس" },
+      { playerId: "nima-farhadi", name: "نیما فرهادی", club: "عقاب مشهد", played: 13, valueLabel: "۵ پاس" },
+      { playerId: "soroush-akbari", name: "سروش اکبری", club: "پاس مشهد", played: 14, valueLabel: "۴ پاس" }
     ],
     red: [
-      { playerId: "amirreza-rezaei", name: "میلاد توکلی", club: "فجر مشهد", played: 12, valueLabel: "۱ کارت" },
-      { playerId: "amirreza-rezaei", name: "سامان یوسفی", club: "عقاب مشهد", played: 13, valueLabel: "۱ کارت" },
-      { playerId: "amirreza-rezaei", name: "بهنام رحیمی", club: "پاس مشهد", played: 11, valueLabel: "۱ کارت" }
+      { playerId: "milad-tavakoli", name: "میلاد توکلی", club: "فجر مشهد", played: 12, valueLabel: "۱ کارت" },
+      { playerId: "saman-yousefi", name: "سامان یوسفی", club: "عقاب مشهد", played: 13, valueLabel: "۱ کارت" },
+      { playerId: "behnam-rahimi", name: "بهنام رحیمی", club: "پاس مشهد", played: 11, valueLabel: "۱ کارت" }
     ]
   },
   u21: {
     scorers: [
-      { playerId: "amirreza-rezaei", name: "سهیل موسوی", club: "آکادمی توس", played: 16, valueLabel: "۱۳ گل" },
-      { playerId: "amirreza-rezaei", name: "فرهاد نادری", club: "شاهین شرق", played: 15, valueLabel: "۱۰ گل" },
-      { playerId: "amirreza-rezaei", name: "کاوه محمدی", club: "آریا مشهد", played: 16, valueLabel: "۸ گل" },
-      { playerId: "amirreza-rezaei", name: "پویا اسدی", club: "آکادمی توس", played: 14, valueLabel: "۷ گل" }
+      { playerId: "soheil-mousavi", name: "سهیل موسوی", club: "آکادمی توس", played: 16, valueLabel: "۱۳ گل" },
+      { playerId: "farhad-naderi", name: "فرهاد نادری", club: "شاهین شرق", played: 15, valueLabel: "۱۰ گل" },
+      { playerId: "kaveh-mohammadi", name: "کاوه محمدی", club: "آریا مشهد", played: 16, valueLabel: "۸ گل" },
+      { playerId: "pouya-asadi", name: "پویا اسدی", club: "آکادمی توس", played: 14, valueLabel: "۷ گل" }
     ],
     assists: [
-      { playerId: "amirreza-rezaei", name: "پویا اسدی", club: "آکادمی توس", played: 14, valueLabel: "۹ پاس" },
-      { playerId: "amirreza-rezaei", name: "کاوه محمدی", club: "آریا مشهد", played: 16, valueLabel: "۶ پاس" },
-      { playerId: "amirreza-rezaei", name: "فرهاد نادری", club: "شاهین شرق", played: 15, valueLabel: "۵ پاس" }
+      { playerId: "pouya-asadi", name: "پویا اسدی", club: "آکادمی توس", played: 14, valueLabel: "۹ پاس" },
+      { playerId: "kaveh-mohammadi", name: "کاوه محمدی", club: "آریا مشهد", played: 16, valueLabel: "۶ پاس" },
+      { playerId: "farhad-naderi", name: "فرهاد نادری", club: "شاهین شرق", played: 15, valueLabel: "۵ پاس" }
     ],
     red: [
-      { playerId: "amirreza-rezaei", name: "رامین جلالی", club: "عقاب مشهد", played: 15, valueLabel: "۲ کارت" },
-      { playerId: "amirreza-rezaei", name: "سعید کاظمی", club: "شاهین شرق", played: 14, valueLabel: "۱ کارت" },
-      { playerId: "amirreza-rezaei", name: "امید خانی", club: "آریا مشهد", played: 15, valueLabel: "۱ کارت" }
+      { playerId: "ramin-jalali", name: "رامین جلالی", club: "عقاب مشهد", played: 15, valueLabel: "۲ کارت" },
+      { playerId: "saeed-kazemi", name: "سعید کاظمی", club: "شاهین شرق", played: 14, valueLabel: "۱ کارت" },
+      { playerId: "omid-khani", name: "امید خانی", club: "آریا مشهد", played: 15, valueLabel: "۱ کارت" }
     ]
   }
 };
+
+function parseFaNumber(label: string): number {
+  const normalized = label.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+  const match = normalized.match(/\d+/);
+  return match ? Number(match[0]) : 0;
+}
+
+export function getPlayerById(idOrSlug: string): PlayerProfileItem {
+  const direct = PLAYERS.find((p) => p.id === idOrSlug || p.slug === idOrSlug);
+  if (direct) return direct;
+
+  for (const ag of ["u15", "u14", "u21"] as AgeGroupSlug[]) {
+    const group = LEADERBOARDS[ag];
+    const scorer = group.scorers.find((e) => e.playerId === idOrSlug);
+    const assist = group.assists.find((e) => e.playerId === idOrSlug);
+    const red = group.red.find((e) => e.playerId === idOrSlug);
+    const entry = scorer || assist || red;
+
+    if (entry) {
+      const ageLabel = ag === "u14" ? "۱۴ سال" : ag === "u15" ? "۱۵ سال" : "۲۰ سال";
+      return {
+        id: entry.playerId,
+        slug: entry.playerId,
+        fullName: entry.name,
+        number: 10,
+        club: entry.club,
+        leagueName: `لیگ یک ${AGE_GROUP_LABELS[ag]} مشهد`,
+        age: ageLabel,
+        ageGroup: AGE_GROUP_LABELS[ag],
+        position: assist && !scorer ? "هافبک طراح" : "مهاجم",
+        foot: "راست",
+        nationality: "ایران",
+        stats: {
+          matches: entry.played,
+          goals: scorer ? parseFaNumber(scorer.valueLabel) : 2,
+          assists: assist ? parseFaNumber(assist.valueLabel) : 3,
+          redCards: red ? parseFaNumber(red.valueLabel) : 0
+        },
+        honors: [
+          `بازیکن برتر هفته در ${AGE_GROUP_LABELS[ag]} مشهد`,
+          `عضو تیم منتخب باشگاه ${entry.club}`
+        ],
+        career: [
+          { season: "1404 - اکنون", club: entry.club, note: `(${AGE_GROUP_LABELS[ag]}) • ${entry.played} بازی` }
+        ],
+        photos: [
+          { id: `${entry.playerId}-1`, code: "ZG-501", previewUrl: SAMPLE_PHOTOS[0], playerId: entry.playerId },
+          { id: `${entry.playerId}-2`, code: "ZG-502", previewUrl: SAMPLE_PHOTOS[1], playerId: entry.playerId }
+        ]
+      };
+    }
+  }
+
+  return PLAYERS[0];
+}
 
 export const NEWS_ITEMS: NewsItem[] = [
   { id: "n1", title: "برگزاری هفته نهم لیگ برتر فوتبال پایه مشهد", tag: "فوری", dateLabel: "۱۵ آذر ۱۴۰۵", imageUrl: SAMPLE_PHOTOS[1] },
