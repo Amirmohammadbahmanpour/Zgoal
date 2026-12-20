@@ -454,12 +454,10 @@ export default function LeaguesPage() {
           )}
 
           {/* Ranks 4+ List */}
-          <div className="flex justify-between border-b border-white/10 py-2 text-[10px] text-zg-muted">
+          <div className="grid grid-cols-[1fr_40px_52px] items-center gap-2 border-b border-white/10 py-2 text-[10px] text-zg-muted">
             <span>رتبه | بازیکن / تیم</span>
-            <div className="flex gap-7 pl-1">
-              <span>بازی</span>
-              <span>{STATS_COLUMN_LABELS[statsTab]}</span>
-            </div>
+            <span className="text-center">بازی</span>
+            <span className="text-left">{STATS_COLUMN_LABELS[statsTab]}</span>
           </div>
 
           <div className="divide-y divide-white/5">
@@ -467,25 +465,23 @@ export default function LeaguesPage() {
               <Link
                 key={`${pl.playerId}-${idx}`}
                 href={`/players/${pl.playerId}`}
-                className="flex items-center justify-between py-2.5 text-xs transition-colors hover:bg-white/[0.03]"
+                className="grid grid-cols-[1fr_40px_52px] items-center gap-2 py-2.5 text-xs transition-colors hover:bg-white/[0.03]"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-4 text-center font-bold text-zg-muted">{toFaDigits(idx + 4)}</span>
-                  <div className="relative grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-[#16212A]">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="w-4 shrink-0 text-center font-bold text-zg-muted">{toFaDigits(idx + 4)}</span>
+                  <div className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#16212A]">
                     <User className="h-4 w-4 text-white/80" />
                     <span className="absolute -bottom-0.5 -left-0.5 rounded-full bg-[#0B1116] p-0.5">
                       <ClubCrest teamName={pl.club} size={12} />
                     </span>
                   </div>
-                  <div>
-                    <strong className="block text-[12px] text-white">{pl.name}</strong>
-                    <div className="text-[10px] text-zg-muted">{pl.club}</div>
+                  <div className="min-w-0">
+                    <strong className="block truncate text-[12px] text-white">{pl.name}</strong>
+                    <div className="truncate text-[10px] text-zg-muted">{pl.club}</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-6 pl-1">
-                  <span className="text-zg-muted">{toFaDigits(pl.played)}</span>
-                  <strong className="min-w-[44px] text-left text-white">{pl.valueLabel}</strong>
-                </div>
+                <span className="text-center text-zg-muted">{toFaDigits(pl.played)}</span>
+                <strong className="text-left text-white">{pl.valueLabel}</strong>
               </Link>
             ))}
           </div>
