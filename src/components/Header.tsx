@@ -28,29 +28,23 @@ export function Header() {
           dir="ltr"
           className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center justify-center text-center"
         >
-          <svg
-            style={{ direction: "ltr" }}
-            width="126"
-            height="32"
-            viewBox="0 0 170 48"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect width="42" height="42" x="2" y="3" rx="11" fill="#161C23" stroke="#262F3A" />
-            <path d="M11 14H28L15 34H33" stroke="#22C55E" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M28 14H33V34" stroke="#F3F5F7" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            <text
-              x="54"
-              y="31"
-              textAnchor="start"
-              fill="#F3F5F7"
-              fontWeight="900"
-              fontSize="23"
-              fontStyle="italic"
+          <div className="flex items-center justify-center gap-1.5">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 46 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="shrink-0"
             >
-              Z<tspan fill="#22C55E">Goal</tspan>
-            </text>
-          </svg>
+              <rect width="42" height="42" x="2" y="3" rx="11" fill="#161C23" stroke="#262F3A" />
+              <path d="M11 14H28L15 34H33" stroke="#22C55E" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M28 14H33V34" stroke="#F3F5F7" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="text-[19px] font-black italic leading-none tracking-tight text-[#F3F5F7]">
+              Z<span className="text-[#22C55E]">Goal</span>
+            </span>
+          </div>
           <span dir="rtl" className="mt-0.5 text-[10px] text-zg-muted">
             فوتبال پایه مشهد
           </span>
