@@ -352,11 +352,11 @@ export default function LeaguesPage() {
             </table>
           </div>
 
-          <div className="mt-3 flex gap-5 rounded-xl border border-white/10 bg-[#10171D] px-4 py-3 text-[11px] text-zg-muted">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="mt-3 flex flex-col gap-2 px-1 text-[11px] text-zg-muted">
+            <span className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#10B981]" /> صعود به مرحله کشوری
             </span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-red-500" /> سقوط
             </span>
           </div>
