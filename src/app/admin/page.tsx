@@ -265,57 +265,62 @@ export default function AdminPage() {
       </div>
 
       {/* Admin Slide-out Drawer */}
-      {drawerOpen && (
+      <div
+        aria-hidden={!drawerOpen}
+        className={`fixed inset-0 z-50 flex justify-center bg-black/65 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
+          drawerOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setDrawerOpen(false);
+        }}
+      >
         <div
-          className="fixed inset-0 z-50 flex justify-center bg-black/65 backdrop-blur-[2px]"
+          className="relative h-full w-full max-w-[412px] overflow-hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) setDrawerOpen(false);
           }}
         >
-          <div
-            className="relative h-full w-full max-w-[412px]"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setDrawerOpen(false);
-            }}
+          <aside
+            className={`absolute bottom-0 right-0 top-0 flex w-[272px] flex-col border-l border-white/10 bg-[#0F151A] p-4 shadow-2xl transition-transform duration-300 ease-out ${
+              drawerOpen ? "translate-x-0" : "translate-x-full"
+            }`}
           >
-            <aside className="absolute bottom-0 right-0 top-0 flex w-[272px] flex-col border-l border-white/10 bg-[#0F151A] p-4 shadow-2xl">
-              <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-                <strong className="text-sm font-extrabold text-white">مدیریت ZGoal</strong>
-                <button
-                  type="button"
-                  onClick={() => setDrawerOpen(false)}
-                  className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-zg-muted hover:text-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <nav className="space-y-1.5">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setTab(item.id);
-                        setDrawerOpen(false);
-                      }}
-                      className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-bold transition-colors ${
-                        tab === item.id
-                          ? "bg-[#10B981]/15 text-[#10B981]"
-                          : "text-zg-muted hover:bg-white/5 hover:text-white"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" />
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-            </aside>
-          </div>
+            <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+              <strong className="text-sm font-extrabold text-white">مدیریت ZGoal</strong>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-zg-muted hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <nav className="space-y-1.5">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setTab(item.id);
+                      setDrawerOpen(false);
+                    }}
+                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-bold transition-colors ${
+                      tab === item.id
+                        ? "bg-[#10B981]/15 text-[#10B981]"
+                        : "text-zg-muted hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
         </div>
-      )}
+      </div>
 
       {/* 2x2 Quick Actions */}
       <div className="grid grid-cols-2 gap-2.5">

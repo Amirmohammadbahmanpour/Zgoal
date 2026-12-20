@@ -67,8 +67,6 @@ export function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const tgHandle = process.env.NEXT_PUBLIC_TELEGRAM_SUPPORT || "ZGoal_Support";
   const tgUrl = `https://t.me/${tgHandle.replace(/^@/, "")}`;
   const cartCountFa = items.length.toLocaleString("fa-IR");
@@ -81,20 +79,25 @@ export function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-center bg-black/65 backdrop-blur-[2px]"
+      aria-hidden={!isOpen}
+      className={`fixed inset-0 z-50 flex justify-center bg-black/65 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
+        isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+      }`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        className="relative flex h-full w-full max-w-[412px]"
+        className="relative h-full w-full max-w-[412px] overflow-hidden"
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
       >
         <aside
           aria-label="منوی ناوبری"
-          className="flex h-full w-[312px] max-w-[85%] flex-col justify-between border-l border-white/10 bg-[#0F151A] text-zg-text shadow-2xl"
+          className={`flex h-full w-[312px] max-w-[85%] flex-col justify-between border-l border-white/10 bg-[#0F151A] text-zg-text shadow-2xl transition-transform duration-300 ease-out ${
+            isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
         >
           {/* Top Branding & User Card */}
           <div>
